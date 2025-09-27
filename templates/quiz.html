@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Take the Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="quiz-page">
+  <form action="/submit" method="POST">
+    <div class="container quiz-container">
+      <h1>📝 Take the Quiz</h1>
+      {% for q in questions %}
+  {% set q_index = loop.index0 %}
+  <div class="question">
+    <p>{{ q.question }}</p>
+    {% for opt in q.options %}
+      <label class="option">
+        <input type="radio" name="q{{ q_index }}" value="{{ opt[0] }}"> {{ opt }}
+      </label>
+    {% endfor %}
+  </div>
+{% endfor %}
+
+      <button type="submit">✅ Submit Answers</button>
+    </div>
+  </form>
+</body>
+</html>

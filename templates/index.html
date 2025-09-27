@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Quiz Generator</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <form action="/start-quiz" method="POST">
+    <div class="container">
+      <h1>🧠 AI Quiz Generator</h1>
+
+      <label for="topic">Enter or Select Topic</label>
+      <input list="topics" name="topic" id="topic" placeholder="e.g. Machine Learning" required>
+      <datalist id="topics">
+        <option value="Python Programming">
+        <option value="Data Structures">
+        <option value="Operating Systems">
+        <option value="Machine Learning">
+        <option value="Artificial Intelligence">
+        <option value="Databases">
+        <option value="Computer Networks">
+        <option value="Cloud Computing">
+        <option value="Cybersecurity">
+      </datalist>
+
+      <label for="count">Number of Questions</label>
+      <select name="count" id="count" required>
+        <option value="5">5</option>
+        <option value="10">10</option>
+        <option value="15">15</option>
+        <option value="20">20</option>
+      </select>
+
+      <label for="difficulty">Select Difficulty</label>
+      <select name="difficulty" id="difficulty" required>
+        <option value="easy">Easy</option>
+        <option value="medium" selected>Medium</option>
+        <option value="hard">Hard</option>
+      </select>
+
+      <button type="submit">🎯 Start Quiz</button>
+    </div>
+  </form>
+</body>
+</html>

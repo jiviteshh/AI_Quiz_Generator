@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Quiz Results</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body class="result-page">
+  <div class="container result-container">
+    <h1>📊 Quiz Results</h1>
+
+    <div class="score">
+      Your Score: <strong>{{ score }} / {{ total }}</strong>
+    </div>
+
+    {% for q in questions %}
+    <div class="question">
+      <p><strong>{{ q.question }}</strong></p>
+      {% for opt in q.options %}
+        <div class="option {% if opt[0] == q.answer %}correct{% elif opt[0] == q.user_answer and not q.correct %}wrong{% endif %}">
+          {{ opt }}
+        </div>
+      {% endfor %}
+      <p><em>Your Answer:</em> {{ q.user_answer }}</p>
+      <p><em>Correct Answer:</em> {{ q.answer }}</p>
+      <div class="explanation">
+        <strong>Explanation:</strong> {{ q.explanation }}
+      </div>
+    </div>
+    {% endfor %}
+
+    <a href="/" class="back-button">🔙 Back to Home</a>
+  </div>
+</body>
+</html>
